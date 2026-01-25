@@ -1,5 +1,5 @@
 """
-WSGI config for news_uz project.
+WSGI config for news1_uz project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.wsgi import get_wsgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'news_uz.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'news1_uz.settings')
 
 application = get_wsgi_application()

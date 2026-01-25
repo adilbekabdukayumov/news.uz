@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Новости</title>
+    <style>
+        /* Базалық стиль */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 30px 0;
+            color: #2c3e50;
+        }
+
+        /* Контейнер жаңалықтар үшін */
+        .news-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        /* Карточка стилі */
+        .news-card {
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            max-width: 700px;
+            width: 90%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+
+        .news-card h2 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+
+        .news-card p {
+            line-height: 1.6;
+        }
+
+        .news-card .category {
+            font-weight: bold;
+            color: #16a085;
+        }
+
+        .news-card img,
+        .news-card video {
+            max-width: 100%;
+            margin-top: 15px;
+            border-radius: 5px;
+        }
+
+        .news-card small {
+            display: block;
+            margin-top: 15px;
+            color: #7f8c8d;
+        }
+
+        /* Пустой список */
+        .no-news {
+            text-align: center;
+            font-size: 1.2em;
+            color: #7f8c8d;
+            margin-top: 50px;
+        }
+
+        /* Адаптив үшін */
+        @media (max-width: 768px) {
+            .news-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<h1>📰 Новости</h1>
+
+<div class="news-container">
+    {% for news in news_list %}
+        <div class="news-card">
+            <h2>{{ news.news_name }}</h2>
+
+            <p><span class="category">{{ news.category.category_name }}</span></p>
+
+            <p>{{ news.news_des }}</p>
+
+            {% if news.news_photo %}
+                <img src="{{ news.news_photo.url }}" alt="Изображение новости">
+            {% endif %}
+
+            {% if news.news_video %}
+                <video controls>
+                    <source src="{{ news.news_video.url }}">
+                    Ваш браузер не поддерживает видео
+                </video>
+            {% endif %}
+
+            <small>Дата добавления: {{ news.added_date }}</small>
+        </div>
+    {% empty %}
+        <p class="no-news">Новостей пока нет 😕</p>
+    {% endfor %}
+</div>
+
+</body>
+</html>

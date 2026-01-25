@@ -1,5 +1,5 @@
 """
-ASGI config for news_uz project.
+ASGI config for news1_uz project.
 
 It exposes the ASGI callable as a module-level variable named ``application``.
 
@@ -11,6 +11,6 @@ import os
 
 from django.core.asgi import get_asgi_application
 
-os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'news_uz.settings')
+os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'news1_uz.settings')
 
 application = get_asgi_application()
